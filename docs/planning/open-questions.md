@@ -165,6 +165,12 @@ Notes [I]:
   - Fully open models (open data and weights, e.g., OLMo [B]) may matter to a values-driven org beyond where the weights run.
   - **New hypothesis candidate (H10, local sufficiency):** *open-weight models on consumer hardware produce org-memory outputs (decision log, workstreams, recurring issues) close enough to frontier-model quality to be useful.* Testable cheaply by adding a local-model arm to X1 or to the org-map prototype, on the founder's own laptop before buying hardware.
   - **Don't buy hardware yet.** First ask organizers whether "local, org-owned, opt-in folders, human-reviewed outputs" changes their answer. Their objection may not be about where inference runs.
+- **The "Drew pattern" (founder, 2026-12-03): the clearest user story so far.** Something comes up in the group chat, and one long-tenured member says "on the 5/12/26 meeting we actually said xyz." [I]:
+  - **The need already exists and is met by a person.** The org relies on someone's memory to retrieve past decisions at the moment they're disputed.
+  - **That is fragile and unequal:** a single point of failure, a burnout risk, recall that may be selective, and informal *epistemic power* concentrated in whoever remembers. Newer members can't check it. This is the charter's concentrated-power concern, at the scale of one group.
+  - **The design implication is "receipts, not summaries."** The most acceptable first version for an AI-skeptical org may be mostly System 0: find what was actually said and when, show the source note, and keep a decision log that **humans confirm** (the tool only suggests "this looks like a decision"). Generative synthesis comes later, if at all.
+  - **Possible honest finding:** part of the need might be met by a *practice* (a decisions section in every meeting note, plus a shared decision log) with little or no AI. That's worth knowing.
+  - **Next step: talk to Drew first.** How do they remember? How often does this come up? When is it hard? What would help, and what would they hate? Does a tool threaten or relieve their role?
 - Relationship to ADR-0002 (hybrid): the org's Drive would be the *target* domain, so it needs the sensitive-domain protocol and the org's consent. Bluesky/X1 remain the low-risk development track.
 
 ## Recently decided
