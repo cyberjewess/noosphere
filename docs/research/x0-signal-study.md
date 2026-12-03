@@ -92,7 +92,38 @@ Corpus-level check: with about 46k posts, even a 3% opposing share gives roughly
 
 ## Results
 
-*Pending founder labeling.*
+### Provisional: Claude's labels on all 200 (2026-12-03)
+
+The founder pushed back on labeling 200 posts by hand, so the design changed (founder agreed):
+- Claude labeled all 200 in-session. These are interactive judgments, not a pipeline.
+- The founder labels a **random 50 of them, blind** (they never see Claude's labels).
+- The overlap measures human–model agreement, an early form of **X3** (calibration). The headline numbers stand only if agreement is acceptable.
+
+Labeling conventions Claude applied:
+- "Congestion pricing" includes congestion pricing **anywhere** (about 12 posts concern Toronto, Chicago, California, Portland, Philadelphia or Denmark). This matches the label wording on the page.
+- A headline-only post counts as "adds something". A bare link, or a link with only a reaction, does not.
+- A stance stated without any reason ("Philly deserves congestion pricing") counts as not adding something.
+- News reporting counts as stance "none".
+
+| Measure (narrow arm, n=148) | Value | 95% CI (Wilson) | Pre-registered band |
+|---|---|---|---|
+| On topic (congestion pricing or NYC transit) | 88% (130) | 82–92% | **Good** (≥ 60%) |
+| Adds something, among on-topic posts | 65% (84/130) | 56–72% | **Good** (≥ 40%) |
+| Oppose or mixed, among congestion-pricing posts | 6% (8/127) | 3–12% | **Good, low end** (5–30%) |
+| Oppose or mixed, among posts that state a stance | 10% (8/79) | – | – |
+
+Broad arm ("MTA", n=52): on topic **23%** (14–36%), so **rethink**. Mostly Portuguese colloquial "mta", plus other MTAs (Maryland, Maine Turnpike, a football club, mail transfer agents, a German job title).
+
+**Provisional interpretation [I]:**
+- **H0 is supported for the narrow phrase.** The slice is mostly on topic and substantive.
+- **Opponents are a real but small minority.** About 6% of congestion-pricing posts oppose it or are mixed, against about 56% supporting. Corpus-wide that is roughly 46k × 0.88 × 0.06 ≈ **2,400 posts**: thin enough to be at risk of erasure, numerous enough to measure. That is good for H8.
+- **The opposition looks heterogeneous:** first responders' cost burden, Chinatown residents, partisan election framing, tabloid framing of ride-hail profits, and one "wrong people pay" equity critique. These are distinct minority positions, which is exactly what plurality preservation needs to keep apart rather than merge into "opposition."
+- **Broad keywords are unusable without filters.** Corpus definition should use phrase queries plus language filters, and possibly seed accounts.
+- **About 40% of posts are replies**, so many need thread context to interpret. Thread expansion should be part of corpus building.
+
+### Pending
+
+- Founder's 50 blind labels, then agreement with Claude (Cohen's κ per question). If κ for relevance is below about 0.6, or for stance below about 0.5, the headline numbers are re-estimated from the founder's labels only, with wider intervals.
 
 ## Data handling
 
