@@ -83,6 +83,12 @@ The handoff's list (observation, attributed assertion, corroborated evidence, in
 | **Review** | `unreviewed` · `accepted` · `disputed` · `corrected` |
 | **Kind** | `report` · `claim` · `question` · `interpretation` · `hypothesis` · `testimony/experience` · `other` |
 
+**Lessons from X0 labeling (2026-12-03, [x0-signal-study](../research/x0-signal-study.md)) [I]:**
+- **`about` ≠ `mentions`.** Many posts mention a topic in passing. Topic membership should use `about`; `mentions` is a weaker, separate relation.
+- **Author stance ≠ evidence direction.** A neutral news share can carry evidence that supports a claim. Record the author's stance (an annotation on the observation) separately from `supports`/`contradicts` relations between content and claims.
+- **Linked documents are evidence.** On social media the substance is often in a linked article. An observation can reference external documents (title, source, and possibly content), attributed as "shared by", not "asserted by".
+- **Kind over "informativeness".** Classify observations by kind (report, argument, experience, question, reaction/joke). A binary "adds something" label proved unreliable.
+
 "Independent" needs explicit evidence of independence. Reposts, quote chains, near-duplicates and coordinated posting are **dependent**.
 
 ## 5. Knowledge lifecycle

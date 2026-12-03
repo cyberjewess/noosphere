@@ -38,7 +38,18 @@
 - 200-post blind sample; the founder labels it in a private claude.ai page.
 - Details: [x0-signal-study](research/x0-signal-study.md).
 
-**Next most valuable activity:** decide OQ-1 with the founder, then OQ-4 (ethics posture), then the X0 signal study and the X1 erosion pilot as authorized spikes.
+**X0 concluded:**
+- H0 is supported: 84–88% of posts are on topic.
+- Opposition is a real minority, at 6–19% depending on convention.
+- The founder–Claude disagreements were the most valuable output. They gave four data-model lessons:
+  - `about` vs. `mentions`;
+  - author stance vs. evidence direction;
+  - linked documents as evidence;
+  - observation "kind" instead of "informativeness".
+- Relevance agreement reached κ ≈ 0.8 after the founder's warm-up, which is promising for System 1.
+- Method lesson: write a codebook and include a warm-up round before counting labels.
+
+**Next most valuable activity:** the **X1 erosion pilot** (recursive summary vs. evidence-resampled regeneration on the congestion-pricing slice). It decides how much of the anti-erosion architecture (OQ-2) is justified. Before it: a small codebook for positions, and a decision on whether to get authenticated Bluesky access for a fuller corpus.
 
 **Process notes**
 - This environment cannot reach `docs.bsky.app`, `bsky.network`, `atproto.com`, `dzone.com` or `docs.typesafe.ai`. Primary-source verification of the Bluesky developer guidelines and TypeSafe docs is still outstanding.

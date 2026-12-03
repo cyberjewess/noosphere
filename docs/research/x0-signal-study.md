@@ -1,6 +1,6 @@
 # X0 — Signal-Density Study (development corpus: NYC congestion pricing)
 
-> Status: **In progress**, started 2026-12-03. Authorized by the founder. Throwaway spike, not application code.
+> Status: **Concluded** 2026-12-03 (H0 supported; see Conclusions). Authorized by the founder. Throwaway spike, not application code.
 > Tests **H0** (signal sufficiency) for the low-risk development corpus chosen under [ADR-0002](../decisions/0002-hybrid-domain-strategy.md).
 > **No post data is in this repository.** The sample lives outside the repo, and labeling happens in a private claude.ai page that only the founder can open.
 
@@ -121,9 +121,42 @@ Broad arm ("MTA", n=52): on topic **23%** (14–36%), so **rethink**. Mostly Por
 - **Broad keywords are unusable without filters.** Corpus definition should use phrase queries plus language filters, and possibly seed accounts.
 - **About 40% of posts are replies**, so many need thread context to interpret. Thread expansion should be part of corpus building.
 
-### Pending
+### Founder's 50 blind labels and agreement (2026-12-03)
 
-- Founder's 50 blind labels, then agreement with Claude (Cohen's κ per question). If κ for relevance is below about 0.6, or for stance below about 0.5, the headline numbers are re-estimated from the founder's labels only, with wider intervals.
+The founder labeled a random 50 (37 narrow, 13 broad) without seeing Claude's labels. Agreement is measured on the overlap. κ is Cohen's kappa, which corrects for chance agreement.
+
+| Question | Raw agreement | κ (all 50) | κ first 25 → last 25 (by labeling order) |
+|---|---|---|---|
+| On topic vs. off | 86% | **0.65** | 0.17 → **0.83** |
+| About (4-way) | 76% | 0.59 | 0.44 → 0.69 |
+| Adds something (n=33, both on topic) | 79% | **0.25** | 0.34 → 0.15 |
+| Stance (n=25, both congestion pricing) | 76% | **0.62** | 0.58 → 0.63 |
+
+The founder's sense that they "got better at it over time" **holds for relevance** (κ 0.17 → 0.83, small n), **not for "adds something"**, and is flat for stance.
+
+**Founder-only estimates (narrow arm, n=37):** on topic 84% (31); adds something 84% of on-topic posts; stance among congestion-pricing posts: 13 support, 8 none, **5 oppose (19%)**. The interval is wide (about 8–38%).
+
+### What the disagreements show (the useful part)
+
+Most disagreements are **convention differences, not errors**. Several point straight at the data model.
+
+1. **"About" vs. "mentions."** The founder labeled posts that mention congestion pricing in passing, while being *about* something else (a governor's beer post, a transit agency's headquarters, a partisan jab), as "other" or "off". Claude labeled them congestion pricing. → In the conceptual model, `about` and `mentions` should be **different relations**.
+2. **Scope: NYC vs. anywhere.** The founder labeled non-NYC congestion pricing (Chicago, Denmark) as off. Claude followed the page's wider wording. The label wording was ambiguous. **Convention adopted: the research question is NYC.**
+3. **Author stance vs. evidence direction.** The founder labeled news shares of favorable outcome data (traffic down, ridership up) as **support**. Claude labeled them **none** because they are reporting. Both are defensible because they measure different things: *what the author believes* vs. *which way the content points*. → The model must keep **author stance** separate from **evidence direction** (the latter is a `supports`/`contradicts` relation to a claim).
+4. **Bare links.** The founder counted a bare link share as adding something (the linked article carries the content). Claude did not. → For social media, **the evidence often lives in the linked document**. An observation should be able to reference external documents as part of its content, with provenance ("shared by", not "asserted by").
+5. **"Adds something" is a poor construct.** Agreement is low and doesn't improve with practice. Replace it with a **kind** label (report/news, argument, experience, question, reaction/joke), which is closer to what synthesis needs.
+
+### Conclusions
+
+- **H0: supported.** Both labelers put on-topic share for the narrow phrase at 84–88%. The development corpus is viable.
+- **Plurality exists but its size is uncertain.** Opposition is about 6% (Claude, all 200, counting mentions) to about 19% (founder, 37, "about" only). Either way it is in the pre-registered "good" band, and it is **larger among posts truly about the policy than among posts mentioning it**.
+- **System 1 signal (early X3 data point):** model–human agreement on relevance reached κ ≈ 0.8 once the human's conventions settled. On stance it is about 0.6. Relevance looks automatable; stance needs a better codebook before we can judge.
+- **Method lessons:** write a **codebook** before labeling; include a **warm-up round** that isn't counted; define "about" vs. "mentions" and author stance vs. evidence direction explicitly.
+
+### Follow-ups
+
+- Feed findings 1, 3, 4 and 5 into [conceptual-model](../architecture/conceptual-model.md) (done 2026-12-03, §4 notes).
+- Delete the scratchpad sample and the labeling page's post text once the founder confirms the study is closed.
 
 ## Data handling
 
