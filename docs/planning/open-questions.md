@@ -111,7 +111,8 @@ The founder's own community "would really hate" having docs, notes and chats pro
 ### OQ-5 — System 1 backend strategy `open`
 - **Provisional recommendation:** adopt typed operations (Noul/Choice/Score-shaped) as the interface; choose backends per operation through X2 (local NLI/cross-encoder vs Haiku 5.5 vs Jev). Don't depend on any single vendor.
 
-### OQ-6 — Model access, budget and credentials `open`
+### OQ-6 — Model access, budget and credentials `open`: **blocks X1**
+- X1 needs API calls. Its estimated cost is $5–20, with a proposed $25 cap ([x1-erosion-pilot](../research/x1-erosion-pilot.md)).
 - **Provisional recommendation:** API key with a hard monthly cap (proposed starting envelope: about $100/month during active experiments) for all pipeline calls; Batch API for synthesis; the Claude subscription only for interactive work. Record model IDs.
 - **Needs from founder:** acceptable monthly budget; willingness to set up an API account.
 

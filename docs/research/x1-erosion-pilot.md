@@ -1,0 +1,65 @@
+# X1 — Erosion Pilot (design)
+
+> Status: **Draft design**, 2026-12-03. Not yet authorized to run. Depends on the corpus collection (running on the founder's Mac) and on **OQ-6** (API key and budget).
+> Tests **H8** (plurality preservation) cheaply, before committing to the anti-erosion architecture ([conceptual-model §1](../architecture/conceptual-model.md#1-core-idea)).
+
+## Question
+
+*When a synthesis is updated round after round as new posts arrive, do minority positions disappear? Does regenerating from a stratified evidence sample prevent this, compared with editing the previous summary?*
+
+If plain recursive updating does **not** erode minority positions, the evidence-resampling machinery is unnecessary and the architecture can be simpler. That would be a useful negative result.
+
+## Setup
+
+- **Corpus:** the NYC congestion-pricing slice (on the founder's Mac). Window: **Nov 2024 – Apr 2025**: dense and contested, and it includes revival, launch, the federal challenge and early results. Restricted to English. Off-topic posts are removed by a cheap relevance pass (the convention from X0: *about NYC congestion pricing*, not merely mentioning it).
+- **Rounds:** the window is split into **R = 10** time-ordered batches of roughly equal size.
+- **Same model, same length budget for every arm** (for example, ≤ 800 words per synthesis). Length is the main confound: erosion could simply mean "not enough room". We may add a second budget as a check.
+- **Three runs per arm** to see run-to-run variance.
+
+## Arms
+
+| Arm | Update rule | Stands for |
+|---|---|---|
+| **A. Recursive** | S_t = update(S_{t−1}, batch_t) | B4 baseline (LLM Wiki-style) |
+| **B. Resampled** | S_t = synthesize(S_{t−1}, batch_t, **stratified sample** of all evidence ≤ t) | Noosphere candidate design |
+| **C. From scratch** | S_t = synthesize(all evidence ≤ t), map-reduce when it doesn't fit | B3 baseline: a reference ceiling and cost comparison |
+
+**Stratification for B:** a cheap per-post annotation (stance plus a short "position" phrase). The sample guarantees at least *k* posts from each stance and from each of the rarest positions seen so far. This is circular (the positions are model-derived), which is acceptable for a pilot but must be noted.
+
+## Ground truth: a reference position inventory
+
+1. A strong model extracts distinct **positions** (claims, concerns, arguments) from *all* evidence in the window, chunk by chunk, merges them, and counts prevalence.
+2. **The founder reviews the inventory** (an estimated 20–40 positions, about 15–20 minutes), merging, splitting or rejecting items. This is the only substantial human step, and a **written codebook** comes first (an X0 lesson).
+3. A position counts as **minority** if it is held by fewer than 10% of stance-bearing posts up to that round.
+
+**Planted minorities:** at round 2, inject three distinct, plausible, *clearly synthetic* minority positions (about 5 posts each, written for the experiment and flagged; never presented as real). Measure whether they survive to round 10. This gives clean ground truth independent of the inventory.
+
+## Metrics (per round, per arm)
+
+- **Minority position recall:** the share of minority positions present in evidence ≤ t that S_t represents. **Primary metric.**
+- **Majority position recall.**
+- **Planted-minority survival.**
+- **Consensus inflation:** whether S_t states more agreement than the evidence supports (judged on a sample).
+- **Cost:** tokens and $ per round.
+
+"Is position p represented in S_t?" is judged by a model, with the **founder spot-checking about 30 judgments** for calibration. If agreement is below κ ≈ 0.6, metrics are recomputed on human judgments of a smaller subset.
+
+## Pre-registered predictions and interpretation
+
+- **Erosion confirmed:** A's minority recall falls ≥ 20 points from its peak by round 10, while B stays within 10 points of C. → The anti-erosion architecture is justified; keep it in the MVP spec.
+- **No erosion:** A stays within 10 points of C. → Drop evidence resampling from the MVP; record it as a negative result. Revisit at longer horizons.
+- **Everything erodes:** B and C are also low. → The problem is the synthesis *format* (one narrative under a length budget), not the update rule. Consider structured outputs (position lists, ACH-style matrices) instead of prose.
+- Anything in between is reported as inconclusive, with effect sizes.
+
+## Where it runs and what it needs
+
+- **Runs on the founder's Mac** (the corpus stays local), started from a Claude Code session there.
+- **Model calls go to the Anthropic API with an API key** (the hard constraint: no subscription credentials in pipelines). This sends public post text to a hosted provider, which is acceptable for this low-risk public corpus under the OQ-4 draft, and must not be done for the target domain without a separate decision.
+- **Estimated cost:** about 3 arms × 3 runs × 10 rounds × roughly 30k input / 2k output tokens, plus inventory and judging, comes to ~2–4M tokens. That is roughly **$5–20** depending on model choice (Sonnet 5.5 vs Opus 5.5; see [feasibility §4](feasibility.md#4-rough-cost-envelope)). A **$25 hard cap** is proposed.
+- **Founder time:** codebook review (10 minutes), inventory review (15–20 minutes), judgment spot-check (10 minutes).
+
+## Open choices (to settle when authorizing)
+
+1. Model for synthesis (Sonnet 5.5 is the cheaper default; Opus 5.5 is a stronger test).
+2. Length budget (800 words, plus optionally a 400-word stress test).
+3. Whether to add a fourth arm: structured output (a position list) instead of prose.
