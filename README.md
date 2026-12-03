@@ -1,0 +1,2 @@
+# noosphere
+Collective intelligence engine
