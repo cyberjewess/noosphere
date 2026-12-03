@@ -10,7 +10,8 @@ Setup (once, in a virtualenv outside the repo):
 
 Key: loaded for this process only. Never export it in a shell profile: an exported key can make
 Claude Code bill the API instead of the subscription.
-    env "ANTHROPIC_API_KEY=$(cat ~/vault/private/CLAUDE_API_KEY.txt)" ~/noosphere-data/venv/bin/python erosion.py <cmd>
+    x1() { ANTHROPIC_API_KEY="$(cat ~/vault/private/CLAUDE_API_KEY.txt)" ~/noosphere-data/venv/bin/python spikes/x1/erosion.py "$@"; }
+    x1 <cmd>
 
 Steps (each resumable; outputs in --work, default ~/noosphere-data/x1):
     select      time-stratified candidate sample from the collected corpus

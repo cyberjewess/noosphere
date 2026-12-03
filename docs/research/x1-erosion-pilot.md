@@ -74,14 +74,15 @@ If plain recursive updating does **not** erode minority positions, the evidence-
 
 ```
 python3 -m venv ~/noosphere-data/venv && ~/noosphere-data/venv/bin/pip install anthropic
-K='ANTHROPIC_API_KEY'; R="env $K=$(cat ~/vault/private/CLAUDE_API_KEY.txt) ~/noosphere-data/venv/bin/python spikes/x1/erosion.py"
-$R select && $R annotate && $R inventory
+# key goes into this process's environment only (not argv, not the shell profile)
+x1() { ANTHROPIC_API_KEY="$(cat ~/vault/private/CLAUDE_API_KEY.txt)" ~/noosphere-data/venv/bin/python spikes/x1/erosion.py "$@"; }
+x1 select && x1 annotate && x1 inventory
 # founder edits ~/noosphere-data/x1/inventory_review.md  (about 15-20 min)
-$R apply
-for s in 0 1 2; do $R run --arm A --seed $s; $R run --arm B --seed $s; done; $R run --arm C
-$R judge && $R spotcheck
+x1 apply
+for s in 0 1 2; do x1 run --arm A --seed $s; x1 run --arm B --seed $s; done; x1 run --arm C
+x1 judge && x1 spotcheck
 # founder fills in ~/noosphere-data/x1/spotcheck.md  (about 10 min)
-$R report     # report.md is aggregate-only, safe to share with the cloud session
+x1 report     # report.md is aggregate-only, safe to share with the cloud session
 ```
 
 ## Remaining open choices
