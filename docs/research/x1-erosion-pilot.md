@@ -1,6 +1,6 @@
 # X1 — Erosion Pilot (design)
 
-> Status: **Draft design**, 2026-12-03. Not yet authorized to run. Depends on the corpus collection (running on the founder's Mac) and on **OQ-6** (API key and budget).
+> Status: **Authorized** 2026-12-03 ([ADR-0003](../decisions/0003-model-access-and-budget.md): Sonnet 5.5, $25 cap). Script ready: [`spikes/x1/erosion.py`](../../spikes/x1/erosion.py), smoke-tested end-to-end with a stub model. Waiting for the corpus collection to finish.
 > Tests **H8** (plurality preservation) cheaply, before committing to the anti-erosion architecture ([conceptual-model §1](../architecture/conceptual-model.md#1-core-idea)).
 
 ## Question
@@ -58,7 +58,33 @@ If plain recursive updating does **not** erode minority positions, the evidence-
 - **Estimated cost:** about 3 arms × 3 runs × 10 rounds × roughly 30k input / 2k output tokens, plus inventory and judging, comes to ~2–4M tokens. That is roughly **$5–20** depending on model choice (Sonnet 5.5 vs Opus 5.5; see [feasibility §4](feasibility.md#4-rough-cost-envelope)). A **$25 hard cap** is proposed.
 - **Founder time:** codebook review (10 minutes), inventory review (15–20 minutes), judgment spot-check (10 minutes).
 
-## Open choices (to settle when authorizing)
+## Implementation choices (fixed before any data was seen)
+
+- **Candidates and evidence:** a time-stratified sample of 4,000 English posts from the window. Claude Haiku 5.5 annotates each against the codebook below. On-topic posts are capped at 3,000 and split into 10 equal time-ordered rounds. 15 planted posts (3 positions × 5) go into round 2.
+- **Arm B's stratified sample:** up to 8 earlier posts per (stance × kind) stratum, so at most 160 posts.
+- **Arm C:** one run only (it is a reference ceiling). It fits in a single context window at this evidence size, so no map-reduce is needed.
+- **"Minority" (primary metric group):** positions in the **bottom third by post count**, plus positions with an **oppose/mixed** stance. Also reported: common (top third), all, and planted.
+- **Codebook for annotation** (from the X0 lessons):
+  - *about*: primarily about NYC congestion pricing; passing mentions and other cities don't count.
+  - *stance*: the author's own stance; news shared without comment is "none".
+  - *kind*: report / argument / experience / question / reaction.
+  - *position*: a short neutral phrase naming the claim, concern or proposal.
+
+## Runbook (on the founder's Mac)
+
+```
+python3 -m venv ~/noosphere-data/venv && ~/noosphere-data/venv/bin/pip install anthropic
+K='ANTHROPIC_API_KEY'; R="env $K=$(cat ~/vault/private/CLAUDE_API_KEY.txt) ~/noosphere-data/venv/bin/python spikes/x1/erosion.py"
+$R select && $R annotate && $R inventory
+# founder edits ~/noosphere-data/x1/inventory_review.md  (about 15-20 min)
+$R apply
+for s in 0 1 2; do $R run --arm A --seed $s; $R run --arm B --seed $s; done; $R run --arm C
+$R judge && $R spotcheck
+# founder fills in ~/noosphere-data/x1/spotcheck.md  (about 10 min)
+$R report     # report.md is aggregate-only, safe to share with the cloud session
+```
+
+## Remaining open choices
 
 1. Model for synthesis (Sonnet 5.5 is the cheaper default; Opus 5.5 is a stronger test).
 2. Length budget (800 words, plus optionally a 400-word stress test).

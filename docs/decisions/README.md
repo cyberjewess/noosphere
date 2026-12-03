@@ -42,3 +42,4 @@ What changes; follow-up work; new open questions.
 |---|---|---|---|
 | [0001](0001-public-repo-mit-license.md) | Public repository, MIT license | accepted | 2026-12-03 |
 | [0002](0002-hybrid-domain-strategy.md) | Hybrid domain strategy | accepted | 2026-12-03 |
+| [0003](0003-model-access-and-budget.md) | Model access via API key, capped budget | accepted | 2026-12-03 |
