@@ -131,6 +131,23 @@ The founder's own community "would really hate" having docs, notes and chats pro
 ### OQ-11 — Institutional form, naming `deferred`
 - Not a current priority (per handoff). The license and visibility part is decided: [ADR-0001](../decisions/0001-public-repo-mit-license.md).
 
+### OQ-13 — Who is this for? Candidate direction: organizational memory `open`
+Raised by the founder (2026-12-03), after asking "are we adding anything to the world?":
+> "externalizing knowledge, allowing it to be living outside of just people's minds … maybe i just want my org's Google Drive to get a good AI audit."
+
+Notes [I]:
+- This names a **real user with a real problem**: an organization whose knowledge is externalized but scattered, so nobody sees the whole. The Bluesky slice has no such user.
+- It is the charter's "local engine run by an organization on its own data", with a consent path (members' own documents, an org decision) and insider evaluation.
+- **Is AI over a Drive a new risk category?** Not really a new *storage* exposure if the processor is the same provider under the same terms [B, verify account type and terms]. It does create real new risks:
+  1. **A new artifact.** A synthesis is more legible, portable and subpoena-able than scattered files.
+  2. **Access flattening.** An audit can surface restricted documents to people who couldn't open them.
+  3. **Authoritative errors and erased dissent** (the X1 question).
+  4. **Legitimacy.** People wrote those docs for a context.
+  5. **Vendor politics** (e.g., Google's government contracts) may be part of members' resistance.
+- **Designs that answer these:** a *map, not a dossier* (what exists, what's stale, where decisions live, recurring questions, open disagreements, each linked to source docs); respect per-file permissions; opt-in folders; human review before any synthesis is shared; no person-level views.
+- **Cheap baseline first:** try an existing tool (e.g., NotebookLM or Gemini in Drive) on a non-sensitive subset, and note what's missing. If nothing important is missing, Noosphere's added value is in doubt.
+- Relationship to ADR-0002 (hybrid): the org's Drive would be the *target* domain, so it needs the sensitive-domain protocol and the org's consent. Bluesky/X1 remain the low-risk development track.
+
 ## Recently decided
 
 - **2026-12-03, [ADR-0003](../decisions/0003-model-access-and-budget.md):** pipelines use a pay-as-you-go API key kept on the founder's Mac; $25 cap for X1; Sonnet 5.5 + Haiku 5.5.
