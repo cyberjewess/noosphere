@@ -154,6 +154,17 @@ Notes [I]:
   - Sensitivity tiers: workstreams and status are low; decisions and reasoning are medium; **who was involved is high** (prefer roles and committees over names); **friction is highest** (frame it as process friction, not interpersonal conflict, and require human review).
   - What existing tools probably miss [I, to test]: NotebookLM-style Q&A answers questions on demand with citations. It does not *maintain* a living decision register, detect supersession, track status over time, or notice recurrence. Those are exactly H2 (accumulation), H4 (provenance), H8 (plurality) and P6 (versioning).
   - Note: this repository's own `decisions/` and `open-questions.md` are a hand-made version of the decision register and recurring-question tracking the founder wants for the org.
+- **The org is "extremely resistant to AI tools"; the founder floated self-hosting (e.g., a Mac mini) (2026-12-03).** Assessment [I]:
+  - Self-hosting is a **principled answer**, not a joke. Nothing leaves the org; no AI vendor sees the data; and the org owns and governs the box, which is P7 in practice.
+  - **The workload suits local inference:** a few hundred to a few thousand documents, overnight batch jobs, latency irrelevant. Embeddings and System 1 are easy locally. The open question is whether open-weight models are good enough for System 2 synthesis (long context, nuance, plurality) [B: plausible for mid-size models on Apple Silicon with ample unified memory; unverified for this task].
+  - **What it does *not* solve:**
+    - value objections to AI itself;
+    - confident errors becoming "the record";
+    - the aggregate artifact, which becomes a *physical* risk (seizure or theft), so it needs full-disk encryption and physical care;
+    - maintenance burden, with the founder becoming the single point of failure.
+  - Fully open models (open data and weights, e.g., OLMo [B]) may matter to a values-driven org beyond where the weights run.
+  - **New hypothesis candidate (H10, local sufficiency):** *open-weight models on consumer hardware produce org-memory outputs (decision log, workstreams, recurring issues) close enough to frontier-model quality to be useful.* Testable cheaply by adding a local-model arm to X1 or to the org-map prototype, on the founder's own laptop before buying hardware.
+  - **Don't buy hardware yet.** First ask organizers whether "local, org-owned, opt-in folders, human-reviewed outputs" changes their answer. Their objection may not be about where inference runs.
 - Relationship to ADR-0002 (hybrid): the org's Drive would be the *target* domain, so it needs the sensitive-domain protocol and the org's consent. Bluesky/X1 remain the low-risk development track.
 
 ## Recently decided
