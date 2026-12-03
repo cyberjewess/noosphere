@@ -10,7 +10,73 @@
 
 ## Priority queue
 
-### OQ-1 — What phenomenon, corpus and question does the MVP target? `open` ★ highest priority
+### OQ-1 — What phenomenon, corpus and question does the MVP target? `discussing` ★ highest priority
+
+**Founder's candidate (2026-12-03):** *"What is happening in the grassroots organizing space in NYC?"*
+
+Assessment so far [I]:
+- **Strengths:** the founder has domain knowledge and can judge quality, which is the scarcest input. It is local, plural (many issues, groups and tactics), and close to the Dandelion motivation.
+- **Breadth is fine as a domain but too broad as a question.** Emergence within a broad domain is what H1 tests. Evaluation, though, needs specific task questions and at least one thread with known developments for retrospective scoring.
+- **Signal risk (H0):** a lot of NYC organizing probably happens on Instagram, Signal/WhatsApp, X and in person. The Bluesky slice may be thin or skewed toward journalists and politically engaged commentators. X0 must check this.
+- **Safety risk (highest):** an aggregated, persistent, inspectable map of who is organizing what, where, is a surveillance asset. It could serve police, immigration enforcement, counter-movements or doxxers. The populations involved (immigrant rapid-response networks, protest organizers, tenants in disputes with landlords) face real retaliation risk. The topic-centric design, pseudonymization and local-only rules help but may not be enough.
+- **Candidate narrowing:**
+  - *Source:* public organizational accounts, local media and public officials (institutional speech), rather than individuals.
+  - *Content:* discourse about issues and positions, not operational details (no extraction of people, times or places of actions).
+  - *Shape:* a two-tier question. A broad landscape question ("what issues are NYC grassroots groups mobilizing around, and how do they shift?") for emergence, plus one issue deep dive with dated milestones (e.g., housing and the annual Rent Guidelines Board cycle [B]) for plurality and temporal evaluation.
+- **Open sub-questions for the founder:** your vantage point (which parts of the space you can judge); where NYC organizing discourse actually lives online; your comfort with the narrowing above.
+
+**Founder's refinement (2026-12-03):** narrow to **international antizionist Jewish organizing**, the founder's own vantage point. There is "a decent amount" on Bluesky (also X and Instagram). The founder wants to sense from **individual posts** (anonymized), plus news and organizations. Code would be domain-agnostic and public. Test runs would be private. Knowledge would be public eventually, "but it has to be developed first." The founder notes that groups in this space "wouldn't appreciate an AI synthesis of their goings on."
+
+Assessment [I]:
+- **Strongest evaluation fit so far:** an insider can judge accuracy, plurality and usefulness. The space has real internal plurality (strategy, tactics, tradition, coalition questions) and dated events for retrospective evaluation.
+- **Highest-risk domain we could have picked.** Activists in this space face organized doxxing and blacklisting, employer and university retaliation, government scrutiny (including immigration consequences for non-citizens in the US), and harassment from several directions. A persistent, clustered, searchable synthesis of the movement's discourse is exactly what those adversaries want. This threat model is concrete, not hypothetical.
+- **"It's public data" is legally true and ethically insufficient.** As far as we know, Bluesky has no private or protected accounts. All posts are public, and the logged-out visibility setting only affects web display [B, verify]. That cuts both ways: people *cannot* opt out, so the collector carries more of the ethical burden. Under contextual integrity, aggregation changes what information means and what it can do, even when each piece is public.
+- **Pseudonymizing authors is mostly cosmetic** against a motivated adversary, because any quoted text can be searched back to its post. Real protection comes from **not producing or sharing person-level or operational aggregates**, and from controlling where the derived knowledge goes.
+- **"Engine public" and "knowledge about this movement public" are separate decisions.** Under P7, knowledge about a community should be governed by that community. The right end state may be *movement-held* knowledge with selective publication, not public knowledge.
+- **A constructive reframing:** treat this as a prototype of *movement-internal* sensemaking, built from the inside. Run it privately. If it works, offer it to organizations to run on their own terms. That is the local-autonomy vision in miniature.
+- **Third-party disclosure:** every hosted model (Claude API, Jev) that processes the corpus is a disclosure to a third party. Local models reduce this. Corpus data must never enter cloud agent sessions or this public repository.
+
+**Options:**
+- **(A) Use this domain from the start** under a strict sensitive-domain protocol (see OQ-4).
+- **(B) Develop on a low-sensitivity domain.** Keep this domain as the motivating target for a later, community-governed deployment.
+- **(C) Hybrid:** build and debug the engine on a low-sensitivity public corpus until the privacy machinery (deletion propagation, X6) is proven, then run the evaluation on this domain under the strict protocol.
+
+**Provisional recommendation: C.** Early systems leak and have bugs, so sensitive data should not pass through unproven privacy machinery. C keeps the founder's evaluation advantage for the experiment that matters.
+
+**Decided: C (hybrid), [ADR-0002](../decisions/0002-hybrid-domain-strategy.md).** Still open: **which low-risk development corpus.**
+
+**Criteria for the development corpus:** public, with clear norms; low harm to individuals; no vulnerable or targeted populations; genuine plurality and disagreement; develops over time with known milestones (for retrospective evaluation); enough volume; structurally similar to movement discourse (organizations plus individuals, strategy disputes, coalitions and splits), so lessons transfer; the founder can roughly judge it.
+
+**Brainstormed candidates [I]:**
+
+| Candidate | Why it fits | Concerns |
+|---|---|---|
+| **Polis open data** (published, consented deliberation datasets with votes [B, verify availability and license]) | Consented for research. **Vote-derived opinion groups give ground truth for plurality**: can text-only synthesis recover the groups the votes reveal? Timestamps allow replay | Not social-media text; solicited input; smaller volume |
+| **Open-source governance fights on Bluesky** (license changes, forks, foundation disputes) | Large tech presence on Bluesky; organizations plus individuals; splits and coalitions mirror movement dynamics; known timelines; low harm | Founder may not be able to judge it; jargon-heavy |
+| **Urbanism and transit policy** (e.g., congestion pricing, bike lanes, zoning) | Active Bluesky community; clear stakeholder plurality; dated milestones; NYC-local option | Some heated local politics, but low risk to individuals |
+| **AT Protocol / Bluesky governance debates** (moderation, data reuse, verification) | Very on-topic; high volume on Bluesky; dogfooding | The people most likely to object to being analyzed; reputational risk for the project |
+| **Public comment dockets** (regulations.gov, city public comments) | Submitted *for public consideration*, the clearest consent norms; plural | Not conversational; form-letter campaigns (useful for testing duplicate detection) |
+| **Benchmark corpora** (e.g., StreamBench) | Ground-truth event labels; reproducible | Not plural opinion; news, not discourse |
+| **Entertainment or sports** (a TV season, a trade deadline) | High volume, known outcomes, zero stakes | Little sensemaking substance; debugging only |
+| **Founder's own notes** | Fully consented | Tiny; single perspective |
+
+**Leading idea [I]:** pair **Polis open data** (plurality ground truth) with **one Bluesky public-policy or open-source slice** (realistic streaming social text). The founder chooses the slice by interest and ability to judge.
+
+**Founder's leaning (2026-12-03): transit/urbanism.** Open source is a possible second option; the founder is a software engineer but not an open-source insider. Candidate focus: **NYC congestion pricing**, a long-running, contested policy with dated milestones (launched January 2025 after years of debate; federal efforts to block it and litigation followed [B, verify the timeline]).
+
+Notes [I]:
+- **Bluesky skews pro-transit** (the founder's observation). That makes the slice a test of **minority preservation**: opposing views (drivers from the outer boroughs, small businesses, New Jersey commuters) will be rare. Does the engine keep them? It also means outputs describe *Bluesky discourse*, not public opinion, and the engine should state its coverage. Noosphere cannot represent views absent from its evidence. Broadening coverage means broadening sources (local news, public comment, community board minutes), not cleverer synthesis.
+- **Feasibility check for X0:** Jetstream replays only about 36 hours, so a *historical* corpus needs Bluesky's search API or an existing dataset. Verify current search access and rate limits. The fallback is to start a *prospective* capture now and wait.
+
+### OQ-12 — Community acceptability of AI processing `open`
+The founder's own community "would really hate" having docs, notes and chats processed by AI. This is a **design requirement, not an obstacle to route around** [I]. The objections are partly reasonable:
+- consent and control over one's words;
+- movements' history of being surveilled;
+- third-party disclosure to model providers;
+- AI companies' government and military ties, which are especially salient for antizionist organizers;
+- environmental and labour concerns.
+- **Implications:** consent-first and opt-in per source; local models wherever possible; the community sees and controls outputs; demonstrate value on non-sensitive material first.
+- **Cheap next step:** an informal conversation with 2–3 trusted organizers about what, if anything, would make this acceptable to them. This is participatory design before building, and it is also research data for P10.
 - **Why it matters:** every other choice depends on it, including sampling, evaluation tasks, ethics, H0, baselines and the reviewer. See [handoff-review §1](../research/handoff-review.md#1-the-mvp-has-no-sensemaking-question-and-no-one-for-whom-it-is-useful).
 - **Options:**
   - (a) A **Bluesky topical slice** about a developing phenomenon, defined by keywords, feeds or lists.
@@ -32,6 +98,15 @@
 ### OQ-4 — Privacy, ethics and publication policy `open`
 - **Includes:** consent posture for public posts; honoring user-intents and logged-out preferences; retention period; pseudonymization; what may ever be published (aggregates, paraphrase, quotes?); whether to seek informal ethics review (e.g., an academic collaborator's IRB).
 - **Provisional recommendation:** MVP is local-only, with no redistribution, no publication of derived knowledge, and full deletion propagation. Decide the publication policy before any result leaves the machine.
+- **If OQ-1 lands on a sensitive domain, draft a sensitive-domain protocol (to be decided):**
+  - Run on the founder's own machine only. Never in cloud agent sessions; never in the repository.
+  - Encrypt at rest.
+  - Pseudonymize author identifiers at ingest with a secret salt. Strip handles and mentions from anything shown or exported.
+  - No extraction of persons, places or times of actions, and no per-person views or queries.
+  - Prefer local models. Send hosted models only the minimum text.
+  - Outputs seen only by the founder (and, optionally, consenting trusted co-organizers as advisors).
+  - Publish nothing from this domain without a separate decision, ideally one made *with* people from the community.
+- **Engine vs. knowledge publicity:** the code is public (ADR-0001). Whether *knowledge* about any community is ever public is a separate decision, and P7 suggests the community governs it.
 
 ### OQ-5 — System 1 backend strategy `open`
 - **Provisional recommendation:** adopt typed operations (Noul/Choice/Score-shaped) as the interface; choose backends per operation through X2 (local NLI/cross-encoder vs Haiku 5.5 vs Jev). Don't depend on any single vendor.
@@ -52,9 +127,9 @@
 ### OQ-10 — Does Noosphere ever publish into AT Protocol (custom lexicons)? `deferred`
 - Deferred to Stage 5+. Not relevant before federation experiments.
 
-### OQ-11 — Institutional form, naming, license `deferred`
-- Not a current priority (per handoff). The license for docs and code should be chosen before the repository is made public. **Flag: repository visibility unknown.**
+### OQ-11 — Institutional form, naming `deferred`
+- Not a current priority (per handoff). The license and visibility part is decided: [ADR-0001](../decisions/0001-public-repo-mit-license.md).
 
 ## Recently decided
 
-*(none yet)*
+- **2026-12-03, [ADR-0001](../decisions/0001-public-repo-mit-license.md):** the repository is public and MIT-licensed. Consequence: no corpus data, derived outputs or keys in Git, ever.

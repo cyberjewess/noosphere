@@ -25,7 +25,11 @@
 - From "Git-like branches for interpretations" to "**plural accounts coexist on the main line**; branch-like review is for *proposed revisions*; history must be redactable."
 - H1 reframed as comparative. Added H0 (signal), H8 (plurality preservation) and H9 (correctable provenance).
 
-**Remains open:** everything in [open-questions](planning/open-questions.md). The most important is **OQ-1 (target phenomenon / corpus / question)**.
+**Decided:** [ADR-0001](decisions/0001-public-repo-mit-license.md): public repository, MIT license. Experiment data must therefore stay out of Git.
+
+**Remains open:** everything else in [open-questions](planning/open-questions.md). The most important is **OQ-1 (target phenomenon / corpus / question)**.
+
+**Later in session:** the founder proposed NYC grassroots organizing, then narrowed it to **international antizionist Jewish organizing** (their own vantage point), sensing from individual posts. This is the best evaluation fit and the highest-risk domain. Analysis and options A/B/C are recorded under OQ-1, and a draft sensitive-domain protocol under OQ-4. A new landscape section covers existing sensemaking-at-scale (platforms, social listening, OSINT): the same machine, serving institutions. That makes governance, not technology, Noosphere's distinguishing property. Process issue: commits after the first were repeatedly blocked by the session's auto-mode permission check, even after the founder approved them in chat.
 
 **Next most valuable activity:** decide OQ-1 with the founder, then OQ-4 (ethics posture), then the X0 signal study and the X1 erosion pilot as authorized spikes.
 

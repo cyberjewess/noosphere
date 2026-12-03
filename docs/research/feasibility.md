@@ -71,6 +71,18 @@ Several questions can share one state in a single request. Endpoint: `POST https
 - **Replay window: short**, roughly 36 hours by default per the docs (configurable per instance). Bluesky-hosted HTTP replay endpoints are reportedly metered and need an API key [V, search snippet; not confirmed].
 - **Not signed.** Jetstream drops repository signatures. Verification is possible only by re-fetching from the PDS. Fine for research.
 
+### 3.1a Reconstructing a historical timeline
+
+Jetstream replays only about 36 hours, so a retrospective corpus has to be rebuilt from search or from repositories.
+- **Search (`app.bsky.feed.searchPosts`)** [V 2026-12-03, mixed sources]: takes `q`, `since`/`until` and `limit`. The official docs say public endpoints need no authentication. GitHub issues (bsky-docs #296, #332) report **403s on `public.api.bsky.app`**, including when paginating with `cursor`. **Assume authenticated access with a researcher account** and test the exact requests. No official limit on total results was found.
+- **Repository export (`com.atproto.sync.getRepo`)** [B]: the full record history for a given account, as a CAR file. Complete per account, but it collects *everything* a person posted, so filter by topic immediately and discard the rest (data minimization). Best suited to **public institutional accounts** (advocacy orgs, agencies, officials, outlets).
+- **Ordering** [B]: posts carry a client-asserted `createdAt` (can be wrong or backdated). Post record keys are TIDs that encode a timestamp, which gives a sanity check. The AppView also reports `indexedAt`. Threads can be rebuilt from reply and quote references.
+
+**Pitfalls for retrospective evaluation [I]:**
+- **Leakage from the future.** Like, repost and reply counts, labels, profile bios and account status are *as of collection time*. A replay must not show any of these as if they were known at the post's time. Record collection time and strip or quarantine as-of-now metadata.
+- **Survivorship bias.** Deleted posts and departed accounts are missing. This is ethically correct (deletions already applied) but makes the corpus a biased record of what was said at the time.
+- **Keyword selection bias.** Search finds posts containing the terms and misses posts that are related but phrased differently, which is exactly the "superficially unrelated" signal H1 hopes to find. Mitigation: combine keyword search with full timelines of seed institutional accounts and thread expansion.
+
 ### 3.2 Volume [V, secondary]
 Bluesky reported about 1.41B posts in 2025, an average of about 3.9M per day. A narrow topical or community slice is likely 10³–10⁵ posts per day, which a laptop handles easily.
 

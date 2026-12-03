@@ -38,4 +38,7 @@ What changes; follow-up work; new open questions.
 
 ## Index
 
-*(No decisions recorded yet. As of 2026-12-03 the project is in Stage 1, discovery.)*
+| ADR | Title | Status | Date |
+|---|---|---|---|
+| [0001](0001-public-repo-mit-license.md) | Public repository, MIT license | accepted | 2026-12-03 |
+| [0002](0002-hybrid-domain-strategy.md) | Hybrid domain strategy | accepted | 2026-12-03 |

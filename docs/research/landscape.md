@@ -123,7 +123,17 @@ See [feasibility §3](feasibility.md#3-at-protocol--bluesky-as-a-data-source) fo
 - **Research datasets** [V, search]: PolitiSky24 (arXiv 2506.07606) with explicit ethics statement; a 235M-post dataset (PMC11537377); the 2024 Hugging Face dataset withdrawal after backlash.
 - **ActivityPub/Mastodon** [B]: an alternative substrate with stronger community norms against data collection and weaker streaming access. Not recommended for the MVP.
 
-## I. Candidate baselines and reusable components (summary) [I]
+## I. Existing large-scale sensemaking over social media (the dual-use mirror)
+
+Raised by the founder: platforms such as X already have sensemaking capabilities at their core. That's right, and it matters for positioning. [B] unless noted; not yet researched.
+- **Platform-native:** trending topics; X's AI-generated summaries of trending stories (Grok-based); Community Notes (§B).
+- **Commercial "social listening"** (e.g., Brandwatch, Meltwater, Talkwalker): topic, sentiment and narrative tracking for brands and PR.
+- **OSINT / threat-intelligence platforms** (e.g., Dataminr, Babel Street): real-time event detection and narrative monitoring, sold to governments, security teams and newsrooms.
+- **Influence-operations research** (e.g., academic disinformation labs; Graphika-style network analysis).
+
+*Relevance [I]:* **today's large-scale sensemaking over public posts is done *on* people *for* institutions** (platforms, marketers, security services). Technically, Noosphere is the same kind of machine. What distinguishes it has to be **who it serves and who governs it**: sensemaking *by and for* communities, with provenance, plurality and contestability. That is a governance property, not a technical one. **The dual-use risk is central, not peripheral.** *Action:* research these systems' capabilities and published methods. They are also implicit baselines for "what can already be done."
+
+## J. Candidate baselines and reusable components (summary) [I]
 
 | Use | Candidates |
 |---|---|

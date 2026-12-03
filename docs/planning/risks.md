@@ -53,6 +53,9 @@
 | R-P2 | Derived knowledge enables surveillance (e.g., who said what about whom) | M/H | **Resolve-first** | Topic-centric design; forbid sensitive-attribute inference; no per-person queries in UI |
 | R-P3 | Deletion leaks via history, caches or exports | M/H | Investigate | Content-addressed redaction; X6 test |
 | R-P4 | Sensitive content (self-harm, harassment, doxxing) in the corpus | H/M | **Resolve-first** | Exclusion filters; never surface as synthesis evidence without review |
+| R-P5 | Targeted-community domain (e.g., activist movements): derived knowledge useful to doxxers, blacklisters, employers or state actors | H/H if such a domain is chosen | **Resolve-first** (OQ-1/OQ-4) | Sensitive-domain protocol; hybrid development (OQ-1 option C); no operational extraction |
+| R-P6 | Corpus leaks via cloud agent sessions, the public repo, or hosted-model providers | M/H | **Resolve-first** | Corpus only on the founder's machine; git-ignored data paths; minimal text to hosted models; local models where adequate |
+| R-P7 | The public engine code is reused by adversaries against the same communities | M/M | Monitor | Marginal uplift is low (mature commercial tools exist). Keep harmful capabilities (person-level profiling) out of the codebase entirely |
 
 ## Epistemic risks
 

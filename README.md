@@ -22,3 +22,7 @@ Noosphere asks whether distributed human expression (posts, reports, conversatio
 | [Decisions](docs/decisions/README.md) · [Glossary](docs/glossary.md) · [Log](docs/log.md) | Records |
 
 AI agents working in this repository should start with [CLAUDE.md](CLAUDE.md).
+
+## License
+
+[MIT](LICENSE)

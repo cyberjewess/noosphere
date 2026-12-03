@@ -29,6 +29,7 @@
 
 - Pipelines must never depend on consumer-subscription credentials. Use API keys for unattended inference.
 - Privacy: local-only data, honor source deletions end-to-end (including derived knowledge), no per-person profiles, no sensitive-attribute inference, no corpus redistribution.
+- **The repo is public (MIT, [ADR-0001](docs/decisions/0001-public-repo-mit-license.md)).** Never commit corpus data, derived outputs containing source text, or credentials. Don't quote identifiable non-consenting people in docs.
 - Do not put model identifiers in commit messages or other pushed artifacts, except where the docs legitimately discuss model options and pricing.
 
 ## Environment notes
