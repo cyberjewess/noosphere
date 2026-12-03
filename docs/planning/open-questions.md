@@ -146,6 +146,14 @@ Notes [I]:
   5. **Vendor politics** (e.g., Google's government contracts) may be part of members' resistance.
 - **Designs that answer these:** a *map, not a dossier* (what exists, what's stale, where decisions live, recurring questions, open disagreements, each linked to source docs); respect per-file permissions; opt-in folders; human review before any synthesis is shared; no person-level views.
 - **Cheap baseline first:** try an existing tool (e.g., NotebookLM or Gemini in Drive) on a non-sensitive subset, and note what's missing. If nothing important is missing, Noosphere's added value is in doubt.
+- **What the founder would want the map to tell them (2026-12-03):** decisions already made **and their reasoning**; who was involved; the projects and workstreams, with **status and gaps**; **recurring friction**.
+  - Mapped to candidate objects [I]:
+    - **Decision** (what, when, rationale, alternatives, deciding body, sources, superseded-by);
+    - **Workstream** (purpose, group, last activity, open questions, stalled/unowned flags);
+    - **Recurring issue** (the same question, complaint or disagreement reappearing over time, linked to each occurrence).
+  - Sensitivity tiers: workstreams and status are low; decisions and reasoning are medium; **who was involved is high** (prefer roles and committees over names); **friction is highest** (frame it as process friction, not interpersonal conflict, and require human review).
+  - What existing tools probably miss [I, to test]: NotebookLM-style Q&A answers questions on demand with citations. It does not *maintain* a living decision register, detect supersession, track status over time, or notice recurrence. Those are exactly H2 (accumulation), H4 (provenance), H8 (plurality) and P6 (versioning).
+  - Note: this repository's own `decisions/` and `open-questions.md` are a hand-made version of the decision register and recurring-question tracking the founder wants for the org.
 - Relationship to ADR-0002 (hybrid): the org's Drive would be the *target* domain, so it needs the sensitive-domain protocol and the org's consent. Bluesky/X1 remain the low-risk development track.
 
 ## Recently decided
