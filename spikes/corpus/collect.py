@@ -146,7 +146,7 @@ def load_salt(out):
 def collect(a, client):
     salt = load_salt(a.out)
     done_path = os.path.join(a.out, "done_days.txt")
-    done = set(open(done_path).read().split()) if os.path.exists(done_path) else set()
+    done = set(open(done_path).read().splitlines()) if os.path.exists(done_path) else set()
     tomb_path = os.path.join(a.out, "tombstones.txt")
     tombs = set(open(tomb_path).read().split()) if os.path.exists(tomb_path) else set()
     day = dt.datetime.fromisoformat(a.start).replace(tzinfo=dt.timezone.utc)
