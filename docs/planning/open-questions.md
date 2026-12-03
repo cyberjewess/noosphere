@@ -174,6 +174,7 @@ Notes [I]:
     - Search ("pull") requires knowing there is something to look for. Drew's value is knowing that there is.
     - The minimal artifact is an **org index**: a plain document in the Drive listing decisions and recurring topics, each linked to the meeting note and section where it happened. The tool regenerates it as new notes arrive, and a human checks it. People read an ordinary doc and never interact with AI directly.
     - A stronger version proactively surfaces "this came up before: 5/12 notes, item 3" when a topic recurs. But a bot in the group chat would likely be rejected by an AI-skeptical group. Keep that for later, and only if the group wants it.
+  - **Pace (founder):** "for the speed of my org, we don't need to be AI-accelerated." Design constraint [I]: the tool follows the org's rhythm (e.g., the index updates after each meeting) and never pushes pace. Speed is not the value proposition; continuity and shared access are.
   - **Next step: talk to Drew first.** How do they remember? How often does this come up? When is it hard? What would help, and what would they hate? Does a tool threaten or relieve their role?
 - Relationship to ADR-0002 (hybrid): the org's Drive would be the *target* domain, so it needs the sensitive-domain protocol and the org's consent. Bluesky/X1 remain the low-risk development track.
 
