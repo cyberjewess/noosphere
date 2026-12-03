@@ -176,6 +176,11 @@ Notes [I]:
     - A stronger version proactively surfaces "this came up before: 5/12 notes, item 3" when a topic recurs. But a bot in the group chat would likely be rejected by an AI-skeptical group. Keep that for later, and only if the group wants it.
   - **Pace (founder):** "for the speed of my org, we don't need to be AI-accelerated." Design constraint [I]: the tool follows the org's rhythm (e.g., the index updates after each meeting) and never pushes pace. Speed is not the value proposition; continuity and shared access are.
   - **Next step: talk to Drew first.** How do they remember? How often does this come up? When is it hard? What would help, and what would they hate? Does a tool threaten or relieve their role?
+- **A three-layer reframing (founder, 2026-12-03, late; to revisit with a clear head):**
+  1. **Inside the org:** sharpen and build the org's practices, borrowing from software work (decision records, meeting notes with Decisions/Actions sections, proposals with comment periods, *blameless* retros for recurring friction, an org README for newcomers). The tool's job is to keep these findable.
+  2. **Between peers:** "what kind of information/learnings do we share with our peers?" Orgs *choose* to publish selected learnings (like public postmortems). That is P7's publication policy and H5/H6 federation, grounded in practice.
+  3. **Across the movement:** synthesis over learnings that orgs **deliberately published**. This resolves the Bluesky consent problem, because the material was written to be shared.
+- **"People don't read documentation (they do, but they don't), but robots do."** Candidate principle [I]: **humans write, machines read and point back.** AI's role is reading everything and surfacing the right *human-written* passage, with a link, when it's needed. It doesn't write the org's memory. This keeps authorship human (answering "use your brain"), keeps provenance trivial, and fits "receipts, not summaries." The CLAUDE.md and docs in this repo already work this way for agents. Caveat: the goal is to get human words in front of humans, not to replace human reading.
 - Relationship to ADR-0002 (hybrid): the org's Drive would be the *target* domain, so it needs the sensitive-domain protocol and the org's consent. Bluesky/X1 remain the low-risk development track.
 
 ## Recently decided
