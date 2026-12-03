@@ -49,7 +49,19 @@
 - Relevance agreement reached κ ≈ 0.8 after the founder's warm-up, which is promising for System 1.
 - Method lesson: write a codebook and include a warm-up round before counting labels.
 
-**Next most valuable activity:** the **X1 erosion pilot** (recursive summary vs. evidence-resampled regeneration on the congestion-pricing slice). It decides how much of the anti-erosion architecture (OQ-2) is justified. Before it: a small codebook for positions, and a decision on whether to get authenticated Bluesky access for a fuller corpus.
+**Late session:**
+- Founder created a research account (`bot-for-reading.bsky.social`) with an app password.
+- The authenticated collector (`spikes/corpus/collect.py`) is running in a Claude Code session on the founder's Mac. The corpus is written to `~/noosphere-data/cp` and never enters the cloud or the repo.
+- This cloud session can now message the Mac session. The founder approved this; it is permanent and limits the session to trusted devices.
+- X1 design drafted ([x1-erosion-pilot](research/x1-erosion-pilot.md)). It is **blocked on OQ-6** (API key, about $25 cap), which the founder deferred.
+- X0 labeling page and scratch data deleted.
+
+**Process notes (late):**
+- On mobile, "accept edits" mode is what let git commits through; auto mode blocked them.
+- Cross-session messages need `send_message` from the session service, not `SendMessage`.
+- Labeling 200 items by hand was too much for the founder. Prefer model pre-labels plus a small blind human subset.
+
+**Next most valuable activity:** when the corpus finishes, record its aggregate stats in x0-signal-study or a new corpus note. Then settle OQ-6 and run the **X1 erosion pilot** (recursive summary vs. evidence-resampled regeneration on the congestion-pricing slice). It decides how much of the anti-erosion architecture (OQ-2) is justified. Before it: a small codebook for positions, and a decision on whether to get authenticated Bluesky access for a fuller corpus.
 
 **Process notes**
 - This environment cannot reach `docs.bsky.app`, `bsky.network`, `atproto.com`, `dzone.com` or `docs.typesafe.ai`. Primary-source verification of the Bluesky developer guidelines and TypeSafe docs is still outstanding.
