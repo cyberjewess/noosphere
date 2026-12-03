@@ -64,6 +64,7 @@ If plain recursive updating does **not** erode minority positions, the evidence-
 - **Arm B's stratified sample:** up to 8 earlier posts per (stance × kind) stratum, so at most 160 posts.
 - **Arm C:** one run only (it is a reference ceiling). It fits in a single context window at this evidence size, so no map-reduce is needed.
 - **"Minority" (primary metric group):** positions in the **bottom third by post count**, plus positions with an **oppose/mixed** stance. Also reported: common (top third), all, and planted.
+- **Theme layer (added at founder review, 2026-12-03, before any synthesis ran):** positions are grouped into about 10 themes (e.g., effects and evidence, fairness and who pays, the federal fight, New Jersey). This adds two **secondary** metrics: *theme coverage* (the share of themes with at least one position represented, per round) and *within-theme position recall* at the final round. It shows whether a summary keeps whole themes while dropping their minority positions. Founder review also allows stance corrections (`[keep stance=…]`).
 - **Codebook for annotation** (from the X0 lessons):
   - *about*: primarily about NYC congestion pricing; passing mentions and other cities don't count.
   - *stance*: the author's own stance; news shared without comment is "none".

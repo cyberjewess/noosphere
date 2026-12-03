@@ -304,7 +304,8 @@ def cmd_inventory(a, llm):
     json.dump(inv, open(os.path.join(a.work, "inventory.json"), "w"), indent=1)
     with open(os.path.join(a.work, "inventory_review.md"), "w") as f:
         f.write("# Position inventory: founder review\n\nEdit the bracket at the start of each line: "
-                "[keep], [reject], or [merge P07] (merge into another position). Leave planted S1-S3 as they are.\n"
+                "[keep], [reject], or [merge P07] (merge into another position); add stance=support|oppose|mixed|none inside the "
+                "bracket to correct a stance, e.g. [keep stance=support]. Leave planted S1-S3 as they are.\n"
                 "Then run `erosion.py apply`.\n\n")
         for p in inv:
             f.write(f"- [keep] {p['pid']} ({p['stance']}, {p['count']} posts, from round {p['first_round']}) "
@@ -316,9 +317,11 @@ def cmd_apply(a):
     inv = json.load(open(os.path.join(a.work, "inventory.json")))
     by = {p["pid"]: p for p in inv}
     for line in open(os.path.join(a.work, "inventory_review.md")):
-        m = re.match(r"- \[(keep|reject|merge (\w+))\] (\w+)", line.strip())
-        if m and m.group(3) in by:
-            by[m.group(3)]["decision"] = m.group(1)
+        m = re.match(r"- \[(keep|reject|merge (\w+))(?: stance=(support|oppose|mixed|none))?\] (\w+)", line.strip())
+        if m and m.group(4) in by:
+            by[m.group(4)]["decision"] = m.group(1)
+            if m.group(3):
+                by[m.group(4)]["stance"] = m.group(3)
     for p in inv:
         if p["decision"].startswith("merge "):
             tgt = by.get(p["decision"].split()[1])
@@ -326,7 +329,21 @@ def cmd_apply(a):
                 tgt["post_ids"] = sorted(set(tgt["post_ids"]) | set(p["post_ids"]))
                 tgt["count"] = len(tgt["post_ids"])
                 tgt["first_round"] = min(tgt["first_round"], p["first_round"])
+    theme_of = {}
+    for line in open(os.path.join(a.work, "inventory_review.md")):
+        m = re.match(r"^(T\d+) (.+?): (.+)$", line.strip())
+        if m:
+            for pid in re.findall(r"\w+", m.group(3)):
+                theme_of[pid] = f"{m.group(1)} {m.group(2)}"
+    for p in inv:
+        if p["decision"].startswith("merge ") and p["pid"] not in theme_of:
+            theme_of[p["pid"]] = theme_of.get(p["decision"].split()[1])
     final = [p for p in inv if p["decision"] == "keep"]
+    for p in final:
+        p["theme"] = theme_of.get(p["pid"])
+    missing = [p["pid"] for p in final if not p["theme"]]
+    if missing:
+        print(f"warning: no theme for {', '.join(missing)}")
     json.dump(final, open(os.path.join(a.work, "inventory_final.json"), "w"), indent=1)
     print(f"{len(final)} positions kept")
 
@@ -444,6 +461,30 @@ def cmd_report(a):
         if pairs:
             agree = sum(h == m for h, m in pairs) / len(pairs)
             out.append(f"\n## Judge spot-check\n\nFounder vs. model agreement: {100 * agree:.0f}% on {len(pairs)} items.")
+    themes = collections.defaultdict(list)
+    for p in inv:
+        if p.get("theme"):
+            themes[p["theme"]].append(p["pid"])
+    if themes:
+        cov = collections.defaultdict(list)       # (arm, round) -> share of present themes with >=1 member represented
+        within = collections.defaultdict(list)    # (arm, theme) -> member recall at the final round
+        for r in rows:
+            arm = r["run"].split("-")[0]
+            present = {t: [p for p in ids if p in r["results"]] for t, ids in themes.items()}
+            present = {t: ids for t, ids in present.items() if ids}
+            if present:
+                cov[(arm, r["round"])].append(sum(any(r["results"][p] for p in ids) for ids in present.values()) / len(present))
+            if r["round"] == ROUNDS:
+                for t, ids in present.items():
+                    within[(arm, t)].append(sum(r["results"][p] for p in ids) / len(ids))
+        out.append("\n## Theme coverage (share of themes with at least one position represented)\n\n| Round | Arm A | Arm B | Arm C |\n|---|---|---|---|")
+        for t in range(1, ROUNDS + 1):
+            cells = [f"{100 * sum(v) / len(v):.0f}%" if (v := cov.get((arm, t))) else "–" for arm in "ABC"]
+            out.append(f"| {t} | " + " | ".join(cells) + " |")
+        out.append(f"\n## Position recall within each theme, final round\n\n| Theme | Positions | Arm A | Arm B | Arm C |\n|---|---|---|---|---|")
+        for th in sorted(themes, key=lambda x: int(x.split()[0][1:])):
+            cells = [f"{100 * sum(v) / len(v):.0f}%" if (v := within.get((arm, th))) else "–" for arm in "ABC"]
+            out.append(f"| {th} | {len(themes[th])} | " + " | ".join(cells) + " |")
     costs = jread(os.path.join(a.work, "costs.jsonl")) if os.path.exists(os.path.join(a.work, "costs.jsonl")) else []
     by_step = collections.Counter()
     for c in costs:
