@@ -31,6 +31,13 @@
 
 **Later in session:** the founder proposed NYC grassroots organizing, then narrowed it to **international antizionist Jewish organizing** (their own vantage point), sensing from individual posts. This is the best evaluation fit and the highest-risk domain. Analysis and options A/B/C are recorded under OQ-1, and a draft sensitive-domain protocol under OQ-4. A new landscape section covers existing sensemaking-at-scale (platforms, social listening, OSINT): the same machine, serving institutions. That makes governance, not technology, Noosphere's distinguishing property. Process issue: commits after the first were repeatedly blocked by the session's auto-mode permission check, even after the founder approved them in chat.
 
+**X0 started (authorized):**
+- The development corpus is **NYC congestion pricing** on Bluesky ([ADR-0002](decisions/0002-hybrid-domain-strategy.md) hybrid).
+- Unauthenticated search works for sampling. Pagination needs authentication.
+- About 46k+ matching posts over 30 months, bursty around policy milestones.
+- 200-post blind sample; the founder labels it in a private claude.ai page.
+- Details: [x0-signal-study](research/x0-signal-study.md).
+
 **Next most valuable activity:** decide OQ-1 with the founder, then OQ-4 (ethics posture), then the X0 signal study and the X1 erosion pilot as authorized spikes.
 
 **Process notes**

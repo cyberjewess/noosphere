@@ -74,7 +74,7 @@ Several questions can share one state in a single request. Endpoint: `POST https
 ### 3.1a Reconstructing a historical timeline
 
 Jetstream replays only about 36 hours, so a retrospective corpus has to be rebuilt from search or from repositories.
-- **Search (`app.bsky.feed.searchPosts`)** [V 2026-12-03, mixed sources]: takes `q`, `since`/`until` and `limit`. The official docs say public endpoints need no authentication. GitHub issues (bsky-docs #296, #332) report **403s on `public.api.bsky.app`**, including when paginating with `cursor`. **Assume authenticated access with a researcher account** and test the exact requests. No official limit on total results was found.
+- **Search (`app.bsky.feed.searchPosts`)** [V 2026-12-03, tested directly in X0]: `api.bsky.app` serves the first page (≤100) **without authentication**, including `since`/`until`, `sort=latest` and `hitsTotal` (capped at about 10k). `public.api.bsky.app` returns 403, and **unauthenticated cursor pagination returns 403**. So sampling works without login, but a complete corpus needs a researcher account. See [x0-signal-study](x0-signal-study.md).
 - **Repository export (`com.atproto.sync.getRepo`)** [B]: the full record history for a given account, as a CAR file. Complete per account, but it collects *everything* a person posted, so filter by topic immediately and discard the rest (data minimization). Best suited to **public institutional accounts** (advocacy orgs, agencies, officials, outlets).
 - **Ordering** [B]: posts carry a client-asserted `createdAt` (can be wrong or backdated). Post record keys are TIDs that encode a timestamp, which gives a sanity check. The AppView also reports `indexedAt`. Threads can be rebuilt from reply and quote references.
 

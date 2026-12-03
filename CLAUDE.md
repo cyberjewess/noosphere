@@ -34,4 +34,4 @@
 
 ## Environment notes
 
-Cloud sessions are ephemeral, so commit and push work to the designated branch. Some hosts are unreachable from the cloud sandbox (docs.bsky.app, bsky.network, atproto.com, docs.typesafe.ai); GitHub-hosted sources often work as a substitute.
+Cloud sessions are ephemeral, so commit and push work to the designated branch. The founder's `noosphere` cloud environment allows `api.bsky.app`, `public.api.bsky.app`, `bsky.social` and `docs.bsky.app`. Other hosts (bsky.network, atproto.com, docs.typesafe.ai) may be unreachable; GitHub-hosted sources often work as a substitute. Spike code goes in `spikes/` (stdlib, throwaway); **spike data never goes in the repo**.
